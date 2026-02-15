@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Map - Diving Finder</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map { height: 500px; }
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        nav a { margin: 0 10px; text-decoration: none; color: blue; }
+        footer { margin-top: 20px; font-size: 12px; color: gray; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="home.html">Home</a> |
+    <a href="about.html">About</a> |
+    <a href="map.html">Map</a>
+</nav>
+
+<h1>Find Your Nearest Diving Spot here</h1>
+<p>Peta di bawah ini menggunakan basemap OpenStreetMap:</p>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+    
+    var mymap = L.map('map').setView([-8.3405, 115.0920], 10);
+
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(mymap);
+</script>
+
+<footer>
+    &copy; 2026 Alfandy Mapid HTML Task 1 
+</footer>
+
+</body>
+</html>
