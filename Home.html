@@ -1,36 +1,100 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Diving Finder</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        nav a { margin: 0 10px; text-decoration: none; color: blue; }
-        footer { margin-top: 40px; font-size: 12px; color: gray; }
+        :root {
+            --deep-ocean: #0077BE;
+            --ocean-refresh: #00A3E0;
+            --aqua-light: #D4EEFB;
+            --sunny-accent: #FED032;
+            --coral-accent: #FF7F50;
+            --white: #FFFFFF;
+            --text-dark: #001F3F;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--aqua-light);
+            color: var(--text-dark);
+        }
+        nav {
+            background: var(--deep-ocean);
+            padding: 15px;
+            text-align:center;
+        }
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: var(--sunny-accent);
+        }
+        .hero {
+            background-image: url("https://neptunescubadiving.blob.core.windows.net/siteimages/divers-dive-tropical-reef-with-blue-background%201.webp");
+            background-size: cover;
+            background-position: center;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+        }
+        h1 { font-size: 2.5rem; }
+        .container { padding: 20px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        footer {
+            background: var(--deep-ocean);
+            color: var(--white);
+            text-align:center;
+            padding:12px;
+            margin-top:30px;
+        }
     </style>
 </head>
 <body>
 
 <nav>
-    <a href="home.html">Home</a> |
-    <a href="map.html">Map</a> |
-    <a href="about.html">About</a> 
-    
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="map.html">Map</a>
 </nav>
 
-<h1>Diving Finder</h1>
-<p>Find your <b>Nearest Diving Spot</b> here!</p>
+<div class="hero">
+    <h1>Diving Finder</h1>
+</div>
 
-<!-- Example table showing diving difficulty -->
-<h3>List of Difficulty Levels</h3>
-<table border="1" cellpadding="5">
-    <tr><th>No</th><th>Level</th><th>Description</th></tr>
-    <tr><td>1</td><td>Easy</td><td>For beginners</td></tr>
-    <tr><td>2</td><td>Medium</td><td>Some experience</td></tr>
-    <tr><td>3</td><td>Hard</td><td>Advanced divers</td></tr>
-</table>
+<div class="container">
+    <p style="text-align:center; font-size:1.2rem;">
+        Find your <strong>Nearest Diving Spot</strong> here!
+    </p>
+
+    <table>
+        <tr><th>No</th><th>Level</th><th>Description</th></tr>
+        <tr><td>1</td><td>Easy</td><td>For beginners</td></tr>
+        <tr><td>2</td><td>Medium</td><td>Some experience</td></tr>
+        <tr><td>3</td><td>Hard</td><td>Advanced divers</td></tr>
+    </table>
+</div>
 
 <footer>
-    &copy; 2026 Alfandy Mapid HTML Task 1
+    &copy; 2026 Diving Finder
 </footer>
 
 </body>

@@ -1,41 +1,91 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Map - Diving Finder</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <style>
-        #map { height: 500px; }
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        nav a { margin: 0 10px; text-decoration: none; color: blue; }
-        footer { margin-top: 20px; font-size: 12px; color: gray; }
+        :root {
+            --deep-ocean: #0077BE;
+            --white: #FFFFFF;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        nav {
+            background: var(--deep-ocean);
+            padding: 12px;
+            text-align: center;
+        }
+        nav a {
+            color: var(--white);
+            margin: 0 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        #map {
+            width: 100%;
+            height: 450px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        h1 {
+            color: var(--deep-ocean);
+            text-align: center;
+            margin-top: 10px;
+        }
+        footer {
+            background: var(--deep-ocean);
+            color: var(--white);
+            text-align: center;
+            padding: 10px;
+            margin-top: 16px;
+        }
     </style>
 </head>
 <body>
 
 <nav>
-    <a href="home.html">Home</a> |
-    <a href="about.html">About</a> |
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
     <a href="map.html">Map</a>
 </nav>
 
-<h1>Find Your Nearest Diving Spot here</h1>
-<p>Peta di bawah ini menggunakan basemap OpenStreetMap:</p>
+<h1>Diving Spots Bali Map</h1>
 
 <div id="map"></div>
 
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 <script>
-    
-    var mymap = L.map('map').setView([-8.3405, 115.0920], 10);
+    // Inisialisasi peta
+    var map = L.map('map').setView([-8.3500, 115.2470], 9);
 
-    
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // Tile basemap OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
         attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(mymap);
+    }).addTo(map);
+
+    // Daftar spot diving dengan koordinat perkiraan
+    var spots = [
+        { name: "Manta Point (Nusa Penida)", coords: [-8.7988, 115.5278] },
+        { name: "Crystal Bay (Nusa Penida)", coords: [-8.7154, 115.2773] },
+        { name: "USAT Liberty Wreck (Tulamben)", coords: [-8.2747, 115.5931] },
+        { name: "Amed - Jemeluk Bay", coords: [-8.3391, 115.5997] },
+        { name: "Blue Lagoon (Padang Bai)", coords: [-8.4629, 115.4938] },
+        { name: "Menjangan Island (Bali Barat)", coords: [-8.1310, 114.5600] }
+    ];
+
+    // Tambahkan marker ke peta dan popup nama spot
+    spots.forEach(function(spot) {
+        L.marker(spot.coords)
+         .addTo(map)
+         .bindPopup("<b>" + spot.name + "</b>");
+    });
 </script>
 
 <footer>
-    &copy; 2026 Alfandy Mapid HTML Task 1 
+    &copy; 2026 Diving Finder
 </footer>
 
 </body>
